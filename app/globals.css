@@ -1,26 +1,331 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: #f0fbfc;
+  --color-foreground: #131b2e;
+  --color-primary: #00685f;
+  --color-primary-container: #008378;
+  --color-on-primary: #ffffff;
+  --color-muted: #3d4947;
+  --color-outline: #bcc9c6;
+  --color-surface: #ffffff;
+  --color-surface-low: #f2f3ff;
+  --color-error: #ba1a1a;
+  --font-sans: var(--font-jakarta);
+  --font-display: var(--font-sora);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+a, button {
+  touch-action: manipulation;
+}
+
+.hover-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 44px rgba(0, 104, 95, 0.12);
+  }
+
+  .hover-lift:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  .glass-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0, 104, 95, 0.28);
+    box-shadow: 0 22px 50px rgba(0, 104, 95, 0.1);
+  }
+
+  .marquee-left:hover,
+  .marquee-right:hover,
+  .creative-marquee-left:hover,
+  .creative-marquee-right:hover {
+    animation-play-state: paused;
+  }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(188, 201, 198, 0.45);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s ease;
+}
+
+
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  filter: blur(8px);
+  transition:
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.hero-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: hero-enter 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-enter {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pulse-dot {
+  animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 8px rgba(22, 163, 74, 0);
+  }
+  100% {
+    transform: scale(0.8);
+    box-shadow: 0 0 0 0 rgba(22, 163, 74, 0);
+  }
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(1.4deg);
+  }
+}
+
+.float-soft {
+  animation: float-soft 6.5s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.08);
+  }
+}
+
+.mascot-glow {
+  animation: glow-pulse 5.5s ease-in-out infinite;
+}
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -24px) scale(1.08);
+  }
+  66% {
+    transform: translate(-20px, 18px) scale(0.96);
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: blob-drift 18s ease-in-out infinite;
+}
+
+@keyframes creative-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes creative-marquee-right {
+  from {
+    transform: translateX(-25%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.creative-marquee-left {
+  animation: creative-marquee-left 24s linear infinite;
+  will-change: transform;
+}
+
+.creative-marquee-right {
+  animation: creative-marquee-right 28s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-left {
+  animation: marquee-left 40s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 48s linear infinite;
+}
+
+
+@keyframes wa-pop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.wa-float {
+  animation: wa-pop 2.8s ease-in-out infinite;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  right: 1rem;
+}
+
+@media (min-width: 768px) {
+  .wa-float {
+    bottom: 2rem;
+    right: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .reveal {
+    transform: translateY(20px);
+    filter: blur(4px);
+  }
+
+  .blob {
+    filter: blur(60px);
+  }
+
+  .marquee-left {
+    animation-duration: 28s;
+  }
+
+  .marquee-right {
+    animation-duration: 34s;
+  }
+
+  .creative-marquee-left {
+    animation-duration: 16s;
+  }
+
+  .creative-marquee-right {
+    animation-duration: 18s;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .hero-in,
+  .hover-lift,
+  .glass-card,
+  .float-soft,
+  .mascot-glow,
+  .blob,
+  .marquee-left,
+  .marquee-right,
+  .creative-marquee-left,
+  .creative-marquee-right,
+  .pulse-dot,
+  .wa-float {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+  }
 }
