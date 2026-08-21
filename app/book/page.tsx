@@ -1,27 +1,10 @@
 "use client";
 
-import { FormEvent, useState } from "react";
 import PageHero from "@/components/PageHero";
-import { siteEmail } from "@/lib/data";
+import BookForm from "@/components/BookForm";
+import { siteEmail, sitePhone, sitePhoneTel, siteWhatsApp } from "@/lib/data";
 
 export default function BookPage() {
-  const [sent, setSent] = useState(false);
-
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") || "");
-    const email = String(data.get("email") || "");
-    const type = String(data.get("type") || "");
-    const spend = String(data.get("spend") || "");
-    const challenge = String(data.get("challenge") || "");
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nBusiness type: ${type}\nMonthly spend: ${spend}\n\nChallenge:\n${challenge}`,
-    );
-    window.location.href = `mailto:${siteEmail}?subject=${encodeURIComponent("Growth Review Request")}&body=${body}`;
-    setSent(true);
-  }
-
   return (
     <>
       <PageHero
@@ -29,73 +12,112 @@ export default function BookPage() {
         title="Book Your Growth Review."
         text="We'll analyse your acquisition system and show you exactly where leads, conversions, and revenue are leaking."
       />
-      <form
-        onSubmit={onSubmit}
-        className="mx-4 mb-16 max-w-xl space-y-4 rounded-2xl border border-outline/30 bg-white p-5 shadow-[0_10px_30px_rgba(15,23,42,0.04)] sm:mx-auto sm:mb-24 sm:p-8"
-      >
-        {sent ? (
-          <p className="text-center font-semibold text-primary">
-            Request received. We respond within 24 hours.
-          </p>
-        ) : (
-          <>
-            <Field label="Full Name" name="name" required />
-            <Field label="Business Email" name="email" type="email" required />
-            <label className="block text-sm font-semibold">
-              Business Type
-              <select name="type" required className="mt-2 w-full rounded-lg border border-outline bg-[#F7F8FA] px-4 py-3 font-normal">
-                <option value="">Select type</option>
-                <option>B2B / Service Business</option>
-                <option>Ecommerce / D2C Brand</option>
-                <option>Local / Multi-location</option>
-                <option>Other</option>
-              </select>
-            </label>
-            <label className="block text-sm font-semibold">
-              Monthly Spend
-              <select name="spend" required className="mt-2 w-full rounded-lg border border-outline bg-[#F7F8FA] px-4 py-3 font-normal">
-                <option value="">Select range</option>
-                <option>Under $1,000</option>
-                <option>$1,000 – $5,000</option>
-                <option>$5,000 – $20,000</option>
-                <option>$20,000+</option>
-              </select>
-            </label>
-            <label className="block text-sm font-semibold">
-              Biggest Growth Challenge (optional)
-              <textarea name="challenge" rows={4} className="mt-2 w-full rounded-lg border border-outline bg-[#F7F8FA] px-4 py-3 font-normal" />
-            </label>
-            <button className="hover-lift w-full rounded-lg bg-primary py-4 text-sm font-semibold text-white">
-              Book My Free Review →
-            </button>
-            <p className="text-center text-xs text-muted">No spam. 100% free. We respond within 24 hours.</p>
-          </>
-        )}
-      </form>
+      <section className="mx-auto grid max-w-[1280px] grid-cols-1 items-stretch gap-6 px-4 pb-16 sm:px-5 md:px-6 lg:grid-cols-2 lg:gap-8 lg:pb-24">
+        <aside className="flex flex-col overflow-hidden rounded-2xl border border-outline/30 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.04)]">
+          <div className="bg-primary px-6 py-7 text-white sm:px-8 sm:py-8">
+            <p className="mb-2 text-[11px] font-semibold tracking-[0.22em] text-white/70 uppercase">
+              Get in touch
+            </p>
+            <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+              Talk to us directly
+            </h2>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/80">
+              Prefer a call or WhatsApp? Reach the team — we respond within 24 hours.
+            </p>
+          </div>
+
+          <div className="flex flex-1 flex-col p-5 sm:p-7">
+            <div className="divide-y divide-outline/25">
+              <ContactItem
+                href={`mailto:${siteEmail}`}
+                icon="mail"
+                label="Email"
+                value={siteEmail}
+              />
+              <ContactItem
+                href={`tel:${sitePhoneTel}`}
+                icon="call"
+                label="Phone"
+                value={sitePhone}
+              />
+              <ContactItem
+                href={siteWhatsApp}
+                icon="chat"
+                label="WhatsApp"
+                value={sitePhone}
+                external
+              />
+              <ContactItem
+                icon="location_on"
+                label="Studio"
+                value="Second Floor, Ovais Centre 3, Block A, Police Foundation, Islamabad"
+              />
+            </div>
+
+            <div className="mt-2 flex flex-wrap gap-x-5 gap-y-2 border-t border-outline/20 pt-5 text-sm text-muted">
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base text-primary">check_circle</span>
+                Free
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base text-primary">check_circle</span>
+                No Commitment
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base text-primary">schedule</span>
+                24h Response
+              </span>
+            </div>
+          </div>
+        </aside>
+
+        <BookForm />
+      </section>
     </>
   );
 }
 
-function Field({
+function ContactItem({
+  href,
+  icon,
   label,
-  name,
-  type = "text",
-  required,
+  value,
+  external,
 }: {
+  href?: string;
+  icon: string;
   label: string;
-  name: string;
-  type?: string;
-  required?: boolean;
+  value: string;
+  external?: boolean;
 }) {
+  const content = (
+    <>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        <span className="material-symbols-outlined text-[22px]">{icon}</span>
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[11px] font-semibold tracking-wider text-muted uppercase">
+          {label}
+        </span>
+        <span className="mt-0.5 block break-all text-sm font-semibold text-foreground">{value}</span>
+      </span>
+    </>
+  );
+
+  const className =
+    "flex items-center gap-4 py-4 transition-colors first:pt-0 last:pb-0";
+
+  if (!href) {
+    return <div className={className}>{content}</div>;
+  }
+
   return (
-    <label className="block text-sm font-semibold">
-      {label}
-      <input
-        name={name}
-        type={type}
-        required={required}
-        className="mt-2 w-full rounded-lg border border-outline bg-[#F7F8FA] px-4 py-3 font-normal outline-none focus:border-primary"
-      />
-    </label>
+    <a
+      href={href}
+      className={`${className} hover:text-primary`}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {content}
+    </a>
   );
 }

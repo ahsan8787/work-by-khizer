@@ -38,6 +38,20 @@ export default function Footer() {
             <h2 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
               Ready to build something that actually converts?
             </h2>
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/85">
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base">check_circle</span>
+                Free
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base">check_circle</span>
+                No Commitment
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="material-symbols-outlined text-base">schedule</span>
+                24h Response
+              </span>
+            </div>
           </div>
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link
@@ -64,9 +78,9 @@ export default function Footer() {
               <Image
                 src="/brand/logo.png"
                 alt="TECHALA"
-                width={150}
-                height={46}
-                className="h-10 w-auto"
+                width={200}
+                height={62}
+                className="h-12 w-auto sm:h-14"
               />
             </Link>
             <p className="mb-6 max-w-xs text-sm leading-relaxed text-muted">

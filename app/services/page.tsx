@@ -1,6 +1,6 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import FinalCTA from "@/components/sections/FinalCTA";
+import TechPill from "@/components/TechPill";
 import { itServices, techStack } from "@/lib/data";
 
 export default function ServicesPage() {
@@ -42,12 +42,7 @@ export default function ServicesPage() {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             {techStack.map((item) => (
-              <span
-                key={item}
-                className="rounded-full border border-outline/40 bg-white px-4 py-2 text-sm font-semibold text-[#475569]"
-              >
-                {item}
-              </span>
+              <TechPill key={item} name={item} />
             ))}
           </div>
           <Link
@@ -58,8 +53,6 @@ export default function ServicesPage() {
           </Link>
         </div>
       </section>
-
-      <FinalCTA />
     </>
   );
 }

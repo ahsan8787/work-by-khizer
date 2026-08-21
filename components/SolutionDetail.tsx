@@ -1,6 +1,5 @@
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
-import FinalCTA from "@/components/sections/FinalCTA";
 import { solutionDetails } from "@/lib/solutions";
 
 export default function SolutionDetail({ slug }: { slug: string }) {
@@ -98,8 +97,6 @@ export default function SolutionDetail({ slug }: { slug: string }) {
           ))}
         </div>
       </section>
-
-      <FinalCTA />
     </>
   );
 }

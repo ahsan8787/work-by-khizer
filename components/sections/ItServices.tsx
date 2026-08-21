@@ -1,8 +1,22 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import TechPill from "@/components/TechPill";
 import { itServices, techStack } from "@/lib/data";
 
+const PAGE_SIZE = 6;
+
 export default function ItServices() {
+  const [page, setPage] = useState(0);
+  const totalPages = Math.ceil(itServices.length / PAGE_SIZE);
+  const items = itServices.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+
+  const goTo = (next: number) => {
+    setPage(Math.max(0, Math.min(totalPages - 1, next)));
+  };
+
   return (
     <section id="services" className="px-4 py-14 sm:px-5 md:px-6 md:py-24">
       <Reveal className="mx-auto mb-10 max-w-3xl text-center md:mb-16">
@@ -18,8 +32,11 @@ export default function ItServices() {
         </p>
       </Reveal>
 
-      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {itServices.map((service, i) => (
+      <div
+        key={page}
+        className="mx-auto grid max-w-[1280px] scroll-mt-28 grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {items.map((service, i) => (
           <Reveal key={service.title} delay={i * 50}>
             <article className="glass-card hover-lift flex h-full flex-col rounded-xl p-5 sm:p-7">
               <span className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
@@ -42,18 +59,52 @@ export default function ItServices() {
         ))}
       </div>
 
+      {totalPages > 1 ? (
+        <div className="mt-8 flex items-center justify-center gap-2 sm:mt-10 sm:gap-3">
+          <button
+            type="button"
+            onClick={() => goTo(page - 1)}
+            disabled={page === 0}
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-outline bg-white text-primary shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
+            aria-label="Previous page"
+          >
+            <span className="material-symbols-outlined">arrow_back</span>
+          </button>
+          {Array.from({ length: totalPages }, (_, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goTo(i)}
+              className={`flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-semibold ${
+                page === i
+                  ? "bg-primary text-white shadow-sm"
+                  : "border border-outline bg-white text-muted hover:text-primary"
+              }`}
+              aria-current={page === i ? "page" : undefined}
+              aria-label={`Page ${i + 1}`}
+            >
+              {i + 1}
+            </button>
+          ))}
+          <button
+            type="button"
+            onClick={() => goTo(page + 1)}
+            disabled={page === totalPages - 1}
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-sm disabled:cursor-not-allowed disabled:opacity-40"
+            aria-label="Next page"
+          >
+            <span className="material-symbols-outlined">arrow_forward</span>
+          </button>
+        </div>
+      ) : null}
+
       <Reveal className="mx-auto mt-14 max-w-[1280px]">
         <p className="mb-5 text-center text-sm font-semibold uppercase tracking-wider text-muted">
           Stack we build with
         </p>
         <div className="flex flex-wrap justify-center gap-3">
           {techStack.map((item) => (
-            <span
-              key={item}
-              className="rounded-full border border-outline/40 bg-white px-4 py-2 text-sm font-semibold text-[#475569]"
-            >
-              {item}
-            </span>
+            <TechPill key={item} name={item} />
           ))}
         </div>
         <div className="mt-10 text-center">

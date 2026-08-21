@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Reveal from "@/components/Reveal";
 import { processSteps } from "@/lib/data";
 
@@ -45,8 +44,10 @@ export default function Process() {
 
         <Reveal delay={400} className="lg:col-span-3">
           <article className="glass-card hover-lift group relative overflow-hidden rounded-xl border-primary/20 p-5 sm:p-8">
-            <div className="absolute right-0 bottom-0 p-4 opacity-5 sm:p-6">
-              <span className="font-display text-[100px] leading-none font-bold text-primary sm:text-[180px]">{last.n}</span>
+            <div className="pointer-events-none absolute inset-y-0 right-3 flex items-center sm:right-8">
+              <span className="font-display block text-[4.5rem] leading-none font-bold text-primary/15 sm:text-[6.25rem]">
+                {last.n}
+              </span>
             </div>
             <div className="relative z-10 flex flex-col gap-6 md:flex-row md:items-center">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary text-white shadow-lg shadow-primary/20 sm:h-16 sm:w-16">
@@ -60,22 +61,6 @@ export default function Process() {
           </article>
         </Reveal>
       </div>
-
-      <Reveal className="mx-auto mt-10 max-w-4xl text-center md:mt-16">
-        <div className="flex flex-col items-center rounded-2xl border border-outline/30 bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.04)] sm:p-12">
-          <h3 className="font-display mb-4 text-2xl font-semibold sm:text-3xl">Predictable Revenue Growth</h3>
-          <p className="mb-8 max-w-xl text-[15px] text-muted sm:text-lg">
-            Stop guessing with your marketing budget. Implement a systematic engine designed for month-over-month growth.
-          </p>
-          <Link
-            href="/book"
-            className="hover-lift inline-flex min-h-12 w-full items-center justify-center gap-3 rounded-xl bg-primary px-8 py-4 text-base font-semibold text-white shadow-lg shadow-primary/20 sm:w-auto sm:text-lg"
-          >
-            Start Building Your Engine
-            <span className="material-symbols-outlined">arrow_forward</span>
-          </Link>
-        </div>
-      </Reveal>
     </section>
   );
 }

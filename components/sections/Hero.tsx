@@ -22,10 +22,11 @@ export default function Hero() {
             className="hero-in font-display text-[clamp(1.375rem,6.2vw,3.5rem)] font-bold leading-[1.18] tracking-tight break-words"
             style={{ animationDelay: "180ms" }}
           >
-            We Build Inbound Acquisition
-            <br className="hidden sm:block" />
-            <span className="sm:hidden"> </span>
-            Systems That Scale Revenue.
+            We Build Inbound
+            <br />
+            Acquisition Systems
+            <br />
+            That Scale Revenue.
           </h1>
 
           <p
@@ -54,23 +55,6 @@ export default function Hero() {
               See the Work
             </Link>
           </div>
-
-          <div
-            className="hero-in flex items-center gap-3 pt-4 sm:pt-8"
-            style={{ animationDelay: "540ms" }}
-          >
-            <div className="flex -space-x-2">
-              {["A", "B", "C"].map((letter) => (
-                <div
-                  key={letter}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-primary text-xs font-bold text-white"
-                >
-                  {letter}
-                </div>
-              ))}
-            </div>
-            <span className="text-xs text-muted sm:text-sm">Trusted by 50+ enterprise teams</span>
-          </div>
         </div>
 
         <div
@@ -95,18 +79,30 @@ export default function Hero() {
         {heroStats.map((stat, i) => (
           <div
             key={stat.label}
-            className="hero-in hover-lift rounded-2xl border border-outline/30 bg-white/90 p-4 shadow-sm sm:p-6"
+            className="hero-in hover-lift flex items-center justify-between gap-3 rounded-2xl border border-outline/30 bg-white/90 p-4 shadow-sm sm:gap-4 sm:p-6"
             style={{ animationDelay: `${640 + i * 90}ms` }}
           >
-            <div className="mb-1 font-display text-2xl font-bold text-primary sm:mb-2 sm:text-3xl md:text-4xl">
-              <CountUp
-                value={stat.value}
-                prefix={stat.prefix}
-                suffix={stat.suffix}
-                decimals={stat.decimals}
-              />
+            <div className="min-w-0">
+              <div className="mb-1 font-display text-2xl font-bold text-primary sm:mb-2 sm:text-3xl md:text-4xl">
+                <CountUp
+                  value={stat.value}
+                  prefix={stat.prefix}
+                  suffix={stat.suffix}
+                  decimals={stat.decimals}
+                />
+              </div>
+              <div className="text-[11px] font-semibold tracking-wide text-muted sm:text-sm">{stat.label}</div>
             </div>
-            <div className="text-[11px] font-semibold tracking-wide text-muted sm:text-sm">{stat.label}</div>
+            <span
+              className="material-symbols-outlined shrink-0 text-primary/35"
+              style={{
+                fontSize: "2.75rem",
+                fontVariationSettings: '"FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24',
+              }}
+              aria-hidden="true"
+            >
+              {stat.icon}
+            </span>
           </div>
         ))}
       </div>

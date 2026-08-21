@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import CountUp from "@/components/CountUp";
 import Reveal from "@/components/Reveal";
-import { brandRows, chartBars } from "@/lib/data";
+import { chartBars } from "@/lib/data";
 
 export default function LiveResults() {
   const chartRef = useRef<HTMLDivElement>(null);
@@ -74,8 +74,8 @@ export default function LiveResults() {
         </Reveal>
 
         <Reveal className="lg:col-span-7" delay={120}>
-          <div className="hover-lift relative min-w-0 overflow-hidden rounded-[1.25rem] bg-white/80 p-4 shadow-[0_20px_40px_rgba(0,104,95,0.08)] backdrop-blur-md sm:rounded-[1.5rem] sm:p-8">
-            <div className="mb-6 flex flex-col items-start gap-3 sm:mb-10 sm:flex-row sm:items-center sm:justify-between">
+          <div className="hover-lift relative min-w-0 overflow-hidden rounded-[1.25rem] bg-white/80 p-4 shadow-[0_20px_40px_rgba(0,104,95,0.08)] backdrop-blur-md sm:rounded-[1.5rem] sm:p-6">
+            <div className="mb-4 flex flex-col items-start gap-2 sm:mb-5 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <h3 className="font-display text-lg font-bold sm:text-xl">Campaign Performance</h3>
                 <p className="mt-1 text-sm text-muted">
@@ -88,27 +88,27 @@ export default function LiveResults() {
               </div>
             </div>
 
-            <div className="mb-8 grid grid-cols-1 gap-3 sm:mb-10 sm:grid-cols-3 sm:gap-4">
+            <div className="mb-5 grid grid-cols-1 gap-3 sm:mb-6 sm:grid-cols-3">
               <Kpi label="TikTok Reach" value={600} suffix="K+" change="+540%" />
               <Kpi label="Followers" value={370} suffix="K+" change="+7,300%" />
               <Kpi label="Hires Placed" value={100} suffix="+" change="5K inq" />
             </div>
 
             <div>
-              <div className="mb-4 flex flex-col gap-1 sm:mb-6 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mb-3 flex flex-col gap-1 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-muted sm:text-sm">
                   6-Month Trajectory
                 </h4>
                 <span className="text-xs font-medium text-primary">TikTok Follower Growth</span>
               </div>
-              <div ref={chartRef} className="relative pt-6 sm:pt-7">
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-[140px] sm:h-[180px]">
+              <div ref={chartRef} className="relative pt-5 sm:pt-6">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-[110px] sm:h-[140px]">
                   <div className="absolute inset-0 border-t border-outline/15" />
                   <div className="absolute top-1/4 right-0 left-0 border-t border-outline/15" />
                   <div className="absolute top-2/4 right-0 left-0 border-t border-outline/15" />
                   <div className="absolute top-3/4 right-0 left-0 border-t border-outline/15" />
                 </div>
-                <div className="relative flex h-[140px] items-end justify-between gap-1.5 sm:h-[180px] sm:gap-4">
+                <div className="relative flex h-[110px] items-end justify-between gap-1.5 sm:h-[140px] sm:gap-4">
                   {chartBars.map((bar, i) => {
                     const last = i === chartBars.length - 1;
                     return (
@@ -132,7 +132,7 @@ export default function LiveResults() {
                     );
                   })}
                 </div>
-                <div className="mt-3 flex justify-between border-t border-outline/30 pt-3">
+                <div className="mt-2 flex justify-between border-t border-outline/30 pt-2">
                   {chartBars.map((bar, i) => (
                     <span
                       key={bar.month}
@@ -145,21 +145,6 @@ export default function LiveResults() {
                   ))}
                 </div>
               </div>
-            </div>
-
-            <div className="mt-8 grid gap-3 border-t border-outline/20 pt-6">
-              {brandRows.map((row) => (
-                <div
-                  key={row.name}
-                  className="flex flex-col gap-1 text-sm sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div>
-                    <p className="font-semibold">{row.name}</p>
-                    <p className="text-muted">{row.category}</p>
-                  </div>
-                  <p className="font-semibold text-primary">{row.result}</p>
-                </div>
-              ))}
             </div>
           </div>
         </Reveal>
@@ -180,10 +165,10 @@ function Kpi({
   change: string;
 }) {
   return (
-    <div className="flex flex-col gap-2 rounded-lg border border-outline/20 bg-background/50 p-4 sm:p-5">
+    <div className="flex flex-col gap-1 rounded-lg border border-outline/20 bg-background/50 p-3 sm:p-3.5">
       <span className="text-sm font-medium text-muted">{label}</span>
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <span className="text-2xl font-bold sm:text-3xl">
+        <span className="text-xl font-bold sm:text-2xl">
           <CountUp value={value} suffix={suffix} />
         </span>
         <span className="rounded bg-green-50 px-1.5 py-0.5 text-xs font-bold text-green-600">

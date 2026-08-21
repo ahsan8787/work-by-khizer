@@ -1,5 +1,4 @@
 import PageHero from "@/components/PageHero";
-import FinalCTA from "@/components/sections/FinalCTA";
 import Reveal from "@/components/Reveal";
 import { sitePhone, siteEmail } from "@/lib/data";
 
@@ -108,8 +107,6 @@ export default function AboutPage() {
           <p className="mt-2 text-muted">{siteEmail} · {sitePhone}</p>
         </div>
       </section>
-
-      <FinalCTA />
     </>
   );
 }

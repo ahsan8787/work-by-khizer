@@ -1,6 +1,5 @@
 import Link from "next/link";
 import PageHero from "@/components/PageHero";
-import FinalCTA from "@/components/sections/FinalCTA";
 import { processSteps, services } from "@/lib/data";
 
 export default function SolutionsPage() {
@@ -46,8 +45,6 @@ export default function SolutionsPage() {
           ))}
         </div>
       </section>
-
-      <FinalCTA />
     </>
   );
 }

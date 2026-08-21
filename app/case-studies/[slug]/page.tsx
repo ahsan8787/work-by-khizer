@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { caseStudies } from "@/lib/data";
-import FinalCTA from "@/components/sections/FinalCTA";
 import Reveal from "@/components/Reveal";
 
 export function generateStaticParams() {
@@ -86,7 +85,6 @@ export default async function CaseStudyPage({
           </Reveal>
         )}
       </article>
-      <FinalCTA />
     </>
   );
 }

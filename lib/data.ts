@@ -8,16 +8,16 @@ export const navLinks = [
 ];
 
 export const siteName = "TECHALA";
-export const sitePhone = "+92 300 1234567";
-export const sitePhoneTel = "+923001234567";
-export const siteWhatsApp = "https://wa.me/923001234567";
+export const sitePhone = "+92 307 7265605";
+export const sitePhoneTel = "+923077265605";
+export const siteWhatsApp = "https://wa.me/923077265605";
 export const siteEmail = "workbykhizer@email.com";
 
 export const heroStats = [
-  { value: 3000, suffix: "+", label: "SQLs / Month", prefix: "", decimals: 0 },
-  { value: 4.8, suffix: "x", label: "Avg ROAS", prefix: "", decimals: 1 },
-  { value: 43, suffix: "%", label: "Cost Per Lead", prefix: "↓", decimals: 0 },
-  { value: 20, suffix: "%", label: "Client Acq. Cost", prefix: "↓", decimals: 0 },
+  { value: 3000, suffix: "+", label: "SQLs / Month", prefix: "", decimals: 0, icon: "ads_click" },
+  { value: 4.8, suffix: "x", label: "Avg ROAS", prefix: "", decimals: 1, icon: "monitoring" },
+  { value: 43, suffix: "%", label: "Cost Per Lead", prefix: "↓", decimals: 0, icon: "trending_down" },
+  { value: 20, suffix: "%", label: "Client Acq. Cost", prefix: "↓", decimals: 0, icon: "payments" },
 ];
 
 export const bigStats = [
@@ -34,12 +34,6 @@ export const chartBars = [
   { month: "M4", height: 64, label: "162K" },
   { month: "M5", height: 82, label: "234K" },
   { month: "M6", height: 100, label: "300K" },
-];
-
-export const brandRows = [
-  { name: "Denteligen", category: "B2B SaaS", result: "3,000+ SQLs · ↓43% CPL" },
-  { name: "The Effect Online", category: "Cosmetics", result: "$200K+ revenue · +233% CVR" },
-  { name: "J Sons Comms", category: "BPO / Hiring", result: "5,000+ inquiries · 100+ hires" },
 ];
 
 export const services = [
@@ -203,15 +197,9 @@ export const techStack = [
   "WooCommerce",
   "Meta Ads",
   "Google Ads",
-  "Klaviyo",
-  "HubSpot",
-  "LinkedIn",
-  "Salesforce",
   "Mailchimp",
   "Ahrefs",
   "Semrush",
-  "Hotjar",
-  "Zapier",
 ];
 
 export const tools = techStack;

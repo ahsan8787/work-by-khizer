@@ -6,10 +6,8 @@ import ProblemSolution from "@/components/sections/ProblemSolution";
 import Services from "@/components/sections/Services";
 import ItServices from "@/components/sections/ItServices";
 import Process from "@/components/sections/Process";
-import Tools from "@/components/sections/Tools";
 import CaseStudies from "@/components/sections/CaseStudies";
 import Portfolio from "@/components/sections/Portfolio";
-import FinalCTA from "@/components/sections/FinalCTA";
 
 export default function Home() {
   return (
@@ -22,10 +20,8 @@ export default function Home() {
       <Services />
       <ItServices />
       <Process />
-      <Tools />
       <CaseStudies />
       <Portfolio />
-      <FinalCTA />
     </>
   );
 }
